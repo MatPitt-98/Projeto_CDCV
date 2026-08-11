@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Revise seu cadastro | CDCV{% endblock %}
+{% block content %}
+  <h1>Revise seu cadastro</h1>
+  <dl>
+    <dt>Nome completo</dt><dd>{{ dados.nome }}</dd>
+    <dt>CPF</dt><dd>{{ dados.cpf }}</dd>
+    <dt>Data de nascimento</dt><dd>{{ dados.data_nascimento }}</dd>
+    <dt>Telefone</dt><dd>{{ dados.telefone }}</dd>
+    <dt>E-mail</dt><dd>{{ dados.email }}</dd>
+  </dl>
+  <form method="post" action="{{ url_for('public.confirmar_cadastro') }}"><button type="submit">Confirmar cadastro</button></form>
+  <form method="post" action="{{ url_for('public.cancelar_cadastro') }}"><button type="submit">Cancelar</button></form>
+{% endblock %}

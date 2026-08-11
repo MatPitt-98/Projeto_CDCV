@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Bem-vindo | CDCV{% endblock %}
+{% block content %}
+  <h1>Bem-vindo!</h1>
+  <p>Escolha como deseja realizar seu cadastro.</p>
+  <a class="botao" href="{{ url_for('public.cadastro_por_voz') }}">Cadastrar por voz</a>
+  <a class="botao" href="{{ url_for('public.cadastro_digitando') }}">Cadastrar digitando</a>
+{% endblock %}

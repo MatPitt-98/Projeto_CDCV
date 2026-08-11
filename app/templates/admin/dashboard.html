@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Clientes cadastrados | CDCV{% endblock %}
+{% block content %}
+  <div class="pagina-cabecalho">
+    <div><p>Modo administrativo</p><h1>Clientes cadastrados</h1></div>
+    <form method="post" action="{{ url_for('admin.logout') }}"><button type="submit">Sair</button></form>
+  </div>
+  <form class="busca" method="get">
+    <label for="busca">Pesquisar clientes</label>
+    <input id="busca" name="q" type="search" value="{{ busca }}" placeholder="Nome, CPF, telefone, e-mail ou ID">
+    <button type="submit">Pesquisar</button>
+  </form>
+  {% if clientes %}
+    <div class="tabela-container">
+      <table>
+        <caption class="visualmente-oculto">Lista de clientes cadastrados</caption>
+        <thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Telefone</th><th>Data de cadastro</th><th>Ações</th></tr></thead>
+        <tbody>
+          {% for cliente in clientes %}
+            <tr>
+              <td>#{{ cliente.id }}</td><td>{{ cliente.nome }}</td><td>{{ cliente.cpf }}</td><td>{{ cliente.telefone }}</td>
+              <td>{{ cliente.data_cadastro[:10] }}</td>
+              <td class="acoes"><a class="botao" href="{{ url_for('admin.editar_cliente', cliente_id=cliente.id) }}">Editar</a><a class="botao perigo" href="{{ url_for('admin.confirmar_exclusao', cliente_id=cliente.id) }}">Excluir</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}<p>Nenhum cliente encontrado.</p>{% endif %}
+{% endblock %}

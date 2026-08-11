@@ -1,0 +1,11 @@
+services:
+  cdcv:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+      - cdcv_data:/app/instance
+
+volumes:
+  cdcv_data:

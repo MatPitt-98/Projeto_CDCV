@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Cadastro por voz | CDCV{% endblock %}
+{% block content %}
+  <p>Cadastro por voz</p>
+  <h1>Fale seus dados</h1>
+  <p id="speech-status" role="status" aria-live="polite">Toque em “Ouvir” e responda quando estiver pronto.</p>
+  {% if erro %}<p class="mensagem-erro" role="alert">{{ erro }}</p>{% endif %}
+  <form id="voice-form" method="post" action="{{ url_for('public.finalizar_cadastro_por_voz') }}" data-speech-lang="pt-BR">
+    {% for campo in campos %}
+      <section class="voice-field" data-voice-field="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <h2>{{ campo.rotulo }}</h2>
+        <p>{{ campo.ajuda }}</p>
+        <label for="voz-{{ campo.nome }}">Texto reconhecido para {{ campo.rotulo.lower() }}</label>
+        <input class="speech-transcript" id="voz-{{ campo.nome }}" name="{{ campo.nome }}" value="{{ (dados or {}).get(campo.nome, '') }}" autocomplete="off">
+        <div class="voice-actions">
+          <button class="speech-start botao" type="button">Ouvir</button>
+          <button class="voice-confirm" type="button" hidden>Sim, está correto</button>
+          <button class="voice-correct" type="button" hidden>Não, corrigir</button>
+        </div>
+      </section>
+    {% endfor %}
+    <button id="voice-submit" class="botao" type="submit" disabled>Revisar cadastro</button>
+  </form>
+  <p id="speech-error" class="mensagem-erro" role="alert" hidden></p>
+  <a id="speech-fallback" class="botao secundario" href="{{ url_for('public.cadastro_digitando') }}">Continuar digitando</a>
+  <p><a href="{{ url_for('public.inicio') }}">Voltar ao início</a></p>
+{% endblock %}

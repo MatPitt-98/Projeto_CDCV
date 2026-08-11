@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Acesso administrativo | CDCV{% endblock %}
+{% block content %}
+  <h1>Área administrativa</h1>
+  <form method="post">
+    {% if erro %}<p class="mensagem-erro" role="alert">{{ erro }}</p>{% endif %}
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" required>
+    <button type="submit">Entrar</button>
+  </form>
+{% endblock %}

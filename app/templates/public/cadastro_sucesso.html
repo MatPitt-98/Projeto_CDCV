@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Cadastro concluído | CDCV{% endblock %}
+{% block content %}
+  <h1>Cadastro realizado com sucesso!</h1>
+  <p>Seu cadastro foi concluído. Aguarde o atendimento.</p>
+  <a class="botao" href="{{ url_for('public.inicio') }}">Voltar ao início</a>
+{% endblock %}

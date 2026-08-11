@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Excluir cliente | CDCV{% endblock %}
+{% block content %}
+  <h1>Excluir cadastro</h1>
+  <p>Deseja realmente excluir o cadastro de <strong>{{ cliente.nome }}</strong>?</p>
+  <form method="post"><button class="perigo" type="submit">Excluir definitivamente</button><a class="botao secundario" href="{{ url_for('admin.dashboard') }}">Cancelar</a></form>
+{% endblock %}
